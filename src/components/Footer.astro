@@ -1,0 +1,60 @@
+---
+import { teacher } from '../data/site';
+---
+
+<footer id="contacts" class="footer">
+  <div class="container footer-inner">
+    <div class="col">
+      <span class="name">{teacher.fullName}</span>
+      <span>{teacher.role}, {teacher.school}, {teacher.city}</span>
+    </div>
+    <div class="col">
+      <span>Почта: {teacher.email}</span>
+      <span>Консультации: {teacher.consultations}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--footer-bg);
+    color: var(--footer-text);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    justify-content: space-between;
+    padding-top: 48px;
+    padding-bottom: 48px;
+    font-size: 15px;
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .name {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  @media (max-width: 720px) {
+    .footer-inner {
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 28px;
+      padding-bottom: 28px;
+      font-size: 14px;
+    }
+
+    .name {
+      font-size: 17px;
+    }
+  }
+</style>

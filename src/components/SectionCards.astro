@@ -1,0 +1,168 @@
+---
+import { sections } from '../data/site';
+---
+
+<section class="container cards-section" aria-labelledby="sections-title">
+  <div class="heading">
+    <h2 id="sections-title">Разделы сайта</h2>
+    <p>Всё, что нужно для уроков, подготовки к экзаменам и самостоятельной работы.</p>
+  </div>
+  <div class="grid">
+    {
+      sections.map((card) => (
+        <a href={card.href} class="card">
+          <span class="num">{card.num}</span>
+          <span class="title">{card.title}</span>
+          <span class="text text-full">{card.text}</span>
+          <span class="text text-short">{card.shortText}</span>
+          <span class="more">Перейти →</span>
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .cards-section {
+    padding-top: 80px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  h2 {
+    font-size: 36px;
+  }
+
+  .heading p {
+    color: var(--muted);
+    font-size: 17px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--text);
+    background: #fff;
+    min-height: 190px;
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s,
+      transform 0.15s;
+  }
+
+  .card:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+    box-shadow: 0 8px 24px rgb(24 32 46 / 0.06);
+    transform: translateY(-2px);
+  }
+
+  .num {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .title {
+    font-family: var(--font-serif);
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .text {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .text-short {
+    display: none;
+  }
+
+  .more {
+    margin-top: auto;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
+
+    .card:hover {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .cards-section {
+      padding-top: 36px;
+      padding-bottom: 16px;
+      gap: 16px;
+    }
+
+    h2 {
+      font-size: 26px;
+    }
+
+    .heading p {
+      display: none;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      padding: 18px;
+      gap: 4px;
+      min-height: 0;
+      border-radius: 14px;
+    }
+
+    .num {
+      font-size: 13px;
+    }
+
+    .title {
+      font-size: 19px;
+    }
+
+    .text {
+      font-size: 14px;
+    }
+
+    .text-full,
+    .more {
+      display: none;
+    }
+
+    .text-short {
+      display: block;
+    }
+  }
+</style>

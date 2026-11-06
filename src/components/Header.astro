@@ -1,0 +1,199 @@
+---
+import { nav, teacher } from '../data/site';
+
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="/" class="brand">
+      <span class="brand-mark" aria-hidden="true">Р</span>
+      <span class="brand-text">
+        <span class="brand-name">{teacher.fullName}</span>
+        <span class="brand-role">{teacher.role}</span>
+      </span>
+    </a>
+
+    <button type="button" class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+
+    <nav id="main-nav" aria-label="Основное меню" class="nav">
+      {
+        nav.map((item) => (
+          <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const navEl = document.getElementById('main-nav');
+  if (toggle && navEl) {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      toggle.setAttribute('aria-label', open ? 'Открыть меню' : 'Закрыть меню');
+      navEl.classList.toggle('is-open', !open);
+    });
+    navEl.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Открыть меню');
+        navEl.classList.remove('is-open');
+      }
+    });
+  }
+</script>
+
+<style>
+  .header {
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+  }
+
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  .brand-name {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .brand-role {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .nav a {
+    text-decoration: none;
+    color: var(--text);
+    padding: 10px 0;
+  }
+
+  .nav a:hover,
+  .nav a[aria-current='page'] {
+    color: var(--accent);
+  }
+
+  @media (max-width: 720px) {
+    .header-inner {
+      flex-wrap: nowrap;
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      font-size: 18px;
+    }
+
+    .brand-name {
+      font-size: 16px;
+    }
+
+    .brand-role {
+      display: none;
+    }
+
+    .menu-toggle {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .nav {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      z-index: 10;
+      flex-direction: column;
+      gap: 0;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 12px 24px rgb(24 32 46 / 0.08);
+      padding: 8px var(--gutter) 16px;
+      font-size: 17px;
+    }
+
+    .nav.is-open {
+      display: flex;
+    }
+
+    .nav a {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav a:last-child {
+      border-bottom: none;
+    }
+  }
+</style>

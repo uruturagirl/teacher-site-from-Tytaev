@@ -1,0 +1,147 @@
+---
+import { teacher } from '../data/site';
+---
+
+<section class="container hero">
+  <div class="hero-text">
+    <span class="eyebrow">Персональный сайт педагога</span>
+    <h1>Русский язык и литература: от первого диктанта до уверенной сдачи ЕГЭ</h1>
+    <p class="lead">
+      Методические материалы, подготовка к ОГЭ и ЕГЭ, интерактивные тренажёры и подборки источников для учеников,
+      родителей и коллег.
+    </p>
+    <div class="actions">
+      <a href="/ege" class="btn btn-primary">Подготовка к экзаменам</a>
+      <a href="/method" class="btn btn-outline">Методическая копилка</a>
+    </div>
+  </div>
+
+  <figure class="hero-figure">
+    <!-- Замените плейсхолдер на <img src="/teacher.jpg" alt="..."> после добавления фото в public/ -->
+    <div class="photo" role="img" aria-label="Фото учителя">[Фото учителя]</div>
+    <figcaption>«{teacher.credo}»</figcaption>
+  </figure>
+</section>
+
+<style>
+  .hero {
+    padding-top: 80px;
+    padding-bottom: 64px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .hero-text {
+    flex: 999 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  h1 {
+    font-size: 52px;
+    line-height: 1.12;
+  }
+
+  .lead {
+    font-size: 19px;
+    color: var(--text-2);
+    max-width: 600px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .hero-figure {
+    flex: 1 1 340px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .photo {
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    max-width: 380px;
+    border-radius: var(--radius-lg);
+    background: var(--placeholder);
+    border: 1px dashed var(--placeholder-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  figcaption {
+    max-width: 380px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 17px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 720px) {
+    .hero {
+      padding-top: 32px;
+      padding-bottom: 28px;
+      gap: 16px;
+    }
+
+    .hero-text {
+      gap: 16px;
+      flex-basis: 100%;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+    }
+
+    h1 {
+      font-size: 32px;
+      line-height: 1.15;
+    }
+
+    .lead {
+      font-size: 16px;
+    }
+
+    .actions {
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* На телефоне: маленькое фото рядом с кредо */
+    .hero-figure {
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .photo {
+      flex: 0 0 88px;
+      width: 88px;
+      height: 110px;
+      aspect-ratio: auto;
+      border-radius: 14px;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    figcaption {
+      font-size: 15px;
+    }
+  }
+</style>
