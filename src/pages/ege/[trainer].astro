@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChoiceTrainer from '../../components/ChoiceTrainer';
+import { trainerSets, type TrainerSet } from '../../data/trainers';
+
+export function getStaticPaths() {
+  return trainerSets.map((set) => ({ params: { trainer: set.id }, props: { set } }));
+}
+
+interface Props {
+  set: TrainerSet;
+}
+
+const { set } = Astro.props;
+const others = trainerSets.filter((t) => t.id !== set.id);
+---
+
+<BaseLayout title={`${set.title} — тренажёр`} description={set.description}>
+  <section class="container page">
+    <a href="/ege" class="back">← Подготовка к ЕГЭ</a>
+
+    <header class="head">
+      <span class="eyebrow">{set.exam} · {set.task}</span>
+      <h1>{set.title}</h1>
+      <p class="lead">{set.description}</p>
+    </header>
+
+    <div class="layout">
+      <aside class="rules" aria-labelledby="rules-title">
+        <h2 id="rules-title">Памятка</h2>
+        <ul>
+          {set.rules.map((r) => <li>{r}</li>)}
+        </ul>
+        <p class="bank">В банке {set.items.length} заданий, в одном подходе — {Math.min(set.roundSize, set.items.length)}.</p>
+      </aside>
+
+      <ChoiceTrainer client:load items={set.items} layout={set.layout} roundSize={set.roundSize} />
+    </div>
+
+    <nav class="others" aria-label="Другие тренажёры">
+      <h2>Другие тренажёры</h2>
+      <div class="chips">
+        {
+          others.map((t) => (
+            <a href={`/ege/${t.id}`} class="chip">
+              {t.title}
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+  </section>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-top: 40px;
+    padding-bottom: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .back {
+    align-self: flex-start;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 10px 0;
+    margin-bottom: -12px;
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  h1 {
+    font-size: 44px;
+    line-height: 1.15;
+  }
+
+  .lead {
+    font-size: 18px;
+    color: var(--text-2);
+    max-width: 720px;
+  }
+
+  .layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-start;
+  }
+
+  .rules {
+    flex: 1 1 280px;
+    max-width: 380px;
+    padding: 24px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .rules h2 {
+    font-size: 20px;
+  }
+
+  .rules ul {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+    color: var(--text-2);
+  }
+
+  .bank {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .others {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .others h2 {
+    font-size: 20px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border-strong);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  @media (max-width: 720px) {
+    .page {
+      padding-top: 20px;
+      padding-bottom: 48px;
+      gap: 20px;
+    }
+
+    h1 {
+      font-size: 30px;
+    }
+
+    .lead {
+      font-size: 16px;
+    }
+
+    .rules {
+      max-width: none;
+      padding: 18px;
+    }
+
+    .layout {
+      gap: 16px;
+    }
+  }
+</style>

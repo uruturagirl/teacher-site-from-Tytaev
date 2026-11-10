@@ -1,6 +1,6 @@
 ---
-import StressTrainer from './StressTrainer';
-import { stressWords } from '../data/stress-words';
+import ChoiceTrainer from './ChoiceTrainer';
+import { stress } from '../data/trainers';
 ---
 
 <section id="trainer" class="container trainer-section">
@@ -9,12 +9,12 @@ import { stressWords } from '../data/stress-words';
       <span class="eyebrow">Тренажёр · задание 4 ЕГЭ</span>
       <h2>Где ставить ударение?</h2>
       <p>
-        Выберите верный вариант. На сайте будут тренажёры по орфоэпии, паронимам, правописанию Н и НН и другим
-        заданиям экзамена.
+        Выберите верный вариант. На сайте есть тренажёры по ударениям, паронимам, правописанию корней, приставок, Н и
+        НН, а также по литературоведческим терминам.
       </p>
       <a href="/ege" class="link-arrow">Все тренажёры →</a>
     </div>
-    <StressTrainer client:visible words={stressWords} />
+    <ChoiceTrainer client:visible items={stress.items} layout={stress.layout} roundSize={8} />
   </div>
 </section>
 
