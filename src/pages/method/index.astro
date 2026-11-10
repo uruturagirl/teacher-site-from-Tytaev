@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import MaterialFilter, { type MaterialItem } from '../../components/MaterialFilter';
+
+const entries = (await getCollection('materials')).sort((a, b) => b.data.added.getTime() - a.data.added.getTime());
+
+const items: MaterialItem[] = entries.map((e) => ({
+  slug: e.id,
+  title: e.data.title,
+  type: e.data.type,
+  grade: e.data.grade,
+  subjects: e.data.subjects,
+  summary: e.data.summary,
+}));
+---
+
+<BaseLayout title="Методическая копилка" description="Открытые и интегрированные уроки, внеклассные мероприятия и методические разработки.">
+  <PageHeader
+    eyebrow="Методическая копилка"
+    title="Уроки и разработки"
+    lead="Технологические карты уроков, сценарии внеклассных мероприятий и материалы для коллег. Каждую разработку можно скачать."
+  />
+  <section class="container list">
+    <MaterialFilter client:load items={items} />
+  </section>
+</BaseLayout>
+
+<style>
+  .list {
+    padding-bottom: 80px;
+  }
+
+  @media (max-width: 720px) {
+    .list {
+      padding-bottom: 48px;
+    }
+  }
+</style>

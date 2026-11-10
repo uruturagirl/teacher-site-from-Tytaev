@@ -1,0 +1,205 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('materials');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'materials'>;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+
+// Кнопку «Скачать» показываем, только если файл действительно лежит в public/
+const hasFile = d.file ? existsSync(join(process.cwd(), 'public', d.file)) : false;
+
+const meta = [
+  { label: 'Тип', value: d.type },
+  { label: 'Класс', value: `${d.grade}` },
+  { label: 'Предметы', value: d.subjects.join(', ') },
+  ...(d.coauthor ? [{ label: 'Соавтор', value: d.coauthor }] : []),
+  ...(d.year ? [{ label: 'Год', value: d.year }] : []),
+];
+---
+
+<BaseLayout title={d.title} description={d.summary}>
+  <article class="container material">
+    <a href="/method" class="back">← Методическая копилка</a>
+
+    <header class="head">
+      <span class="eyebrow">{d.type} · {d.grade} класс</span>
+      <h1>{d.title}</h1>
+      <dl class="meta">
+        {
+          meta.map((m) => (
+            <div>
+              <dt>{m.label}</dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      {
+        hasFile && (
+          <a href={d.file} class="btn btn-primary download" download>
+            Скачать PDF
+          </a>
+        )
+      }
+    </header>
+
+    <section class="brief" aria-labelledby="brief-title">
+      <h2 id="brief-title">Коротко</h2>
+      <p>{d.summary}</p>
+      {
+        d.techniques.length > 0 && (
+          <ul>
+            {d.techniques.map((t) => (
+              <li>{t}</li>
+            ))}
+          </ul>
+        )
+      }
+    </section>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .material {
+    max-width: 880px;
+    padding-top: 40px;
+    padding-bottom: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .back {
+    align-self: flex-start;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 10px 0;
+    margin-bottom: -16px;
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  h1 {
+    font-size: 44px;
+    line-height: 1.15;
+  }
+
+  .meta {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+  }
+
+  .meta dt {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .meta dd {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .download {
+    align-self: flex-start;
+  }
+
+  .brief {
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .brief h2 {
+    font-size: 22px;
+  }
+
+  .brief p {
+    color: var(--text-2);
+  }
+
+  .brief ul {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .prose {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text-2);
+  }
+
+  .prose :global(h2) {
+    font-size: 28px;
+    color: var(--text);
+    margin: 32px 0 12px;
+  }
+
+  .prose :global(p) {
+    margin: 0 0 14px;
+  }
+
+  .prose :global(ol),
+  .prose :global(ul) {
+    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .prose :global(strong) {
+    color: var(--text);
+  }
+
+  @media (max-width: 720px) {
+    .material {
+      padding-top: 20px;
+      padding-bottom: 48px;
+      gap: 24px;
+    }
+
+    h1 {
+      font-size: 30px;
+    }
+
+    .brief {
+      padding: 18px;
+    }
+
+    .prose {
+      font-size: 16px;
+    }
+
+    .prose :global(h2) {
+      font-size: 22px;
+    }
+  }
+</style>

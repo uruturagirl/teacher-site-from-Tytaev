@@ -1,5 +1,11 @@
 ---
-import { news } from '../data/site';
+import { getCollection } from 'astro:content';
+
+const latest = (await getCollection('materials'))
+  .sort((a, b) => b.data.added.getTime() - a.data.added.getTime())
+  .slice(0, 3);
+
+const fmt = (d: Date) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
 <section class="container news" aria-labelledby="news-title">
@@ -9,11 +15,13 @@ import { news } from '../data/site';
   </div>
   <div class="list">
     {
-      news.map((n) => (
-        <a href={n.href} class="row">
-          <span class="date">{n.date}</span>
-          <span class="tag">{n.tag}</span>
-          <span class="title">{n.title}</span>
+      latest.map((m) => (
+        <a href={`/method/${m.id}`} class="row">
+          <span class="date">{fmt(m.data.added)}</span>
+          <span class="tag">{m.data.type}</span>
+          <span class="title">
+            {m.data.title}, {m.data.grade} класс
+          </span>
         </a>
       ))
     }
@@ -62,7 +70,7 @@ import { news } from '../data/site';
   }
 
   .date {
-    flex: 0 0 140px;
+    flex: 0 0 150px;
     font-size: 14px;
     color: var(--muted);
   }

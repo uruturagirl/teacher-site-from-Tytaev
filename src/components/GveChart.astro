@@ -1,0 +1,124 @@
+---
+// Столбчатая диаграмма качества сдачи ГВЭ по годам. Чистый HTML/CSS — без библиотек.
+import { gveResults } from '../data/results';
+
+const fmt = (n: number) => n.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+const first = gveResults[0];
+const last = gveResults[gveResults.length - 1];
+---
+
+<figure class="chart">
+  <figcaption class="caption">
+    <span class="title">Качество сдачи ГВЭ, %</span>
+    <span class="note">Успеваемость — 100 % каждый год</span>
+  </figcaption>
+
+  <div class="plot" role="img" aria-label={`Качество сдачи ГВЭ выросло с ${fmt(first.quality)} % в ${first.year} до ${fmt(last.quality)} % в ${last.year}`}>
+    {
+      gveResults.map((r) => (
+        <div class="col">
+          <span class="value">{fmt(r.quality)}</span>
+          <div class="track">
+            <div class="bar" style={`height: ${r.quality}%`} />
+          </div>
+          <span class="year">{r.year}</span>
+        </div>
+      ))
+    }
+  </div>
+</figure>
+
+<style>
+  .chart {
+    margin: 0;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+  }
+
+  .title {
+    font-weight: 600;
+  }
+
+  .note {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .plot {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: end;
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .value {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .track {
+    width: 100%;
+    max-width: 96px;
+    height: 200px;
+    display: flex;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .bar {
+    width: 100%;
+    background: var(--accent);
+    border-radius: 6px 6px 0 0;
+  }
+
+  .year {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (max-width: 720px) {
+    .chart {
+      padding: 18px;
+      gap: 16px;
+    }
+
+    .plot {
+      gap: 8px;
+    }
+
+    .value {
+      font-size: 16px;
+    }
+
+    .track {
+      height: 140px;
+    }
+
+    .year {
+      font-size: 11px;
+    }
+  }
+</style>
