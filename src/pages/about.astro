@@ -9,7 +9,7 @@ const profile = [
   { label: 'Место работы', value: `${teacher.school}, ${teacher.city}`, note: `до ${teacher.formerSchoolUntil} — ${teacher.formerSchool}` },
   { label: 'Образование', value: teacher.education },
   { label: 'Категория', value: teacher.category },
-  { label: 'Стаж', value: `${teacher.experienceTotal} лет в профессии, ${teacher.experienceSchool} год в школе` },
+  { label: 'Стаж', value: `${teacher.experienceTotal} лет педагогической работы на ${teacher.experienceYear} год` },
 ];
 ---
 
@@ -91,7 +91,12 @@ const profile = [
     <div class="growth">
       <div class="growth-card">
         <h3>Курсы повышения квалификации</h3>
-        <p class="placeholder">[Список курсов: название, организация, год, объём в часах]</p>
+        <ul class="courses">
+          <li><strong>2019, 36 часов.</strong> Развитие критического мышления как педагогическая стратегия улучшения качества преподавания в школе. ИРО Ярославской области, Ярославль.</li>
+          <li><strong>2019, 16 часов.</strong> Планирование и организация процесса критериального оценивания. ИОЦ Тутаевского муниципального района, Тутаев.</li>
+          <li><strong>2018, 72 часа.</strong> Педагогические стратегии улучшения качества преподавания в школе. Инвариантный модуль. ИРО Ярославской области, Ярославль.</li>
+          <li><strong>2017, 72 часа.</strong> Стратегии смыслового чтения и работа с текстом в условиях реализации ФГОС. ИОЦ Тутаевского муниципального района, Тутаев.</li>
+        </ul>
       </div>
       <div class="growth-card">
         <h3>Публикации</h3>
@@ -232,8 +237,12 @@ const profile = [
     color: var(--text-2);
   }
 
-  .placeholder {
-    color: var(--muted) !important;
+  .courses {
+    margin: 0;
+    padding-inline-start: 1.2em;
+    display: grid;
+    gap: 0.75em;
+    color: var(--text-2);
   }
 
   .growth-card .link-arrow {

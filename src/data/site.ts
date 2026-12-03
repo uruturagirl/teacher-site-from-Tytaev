@@ -9,13 +9,13 @@ export const teacher = {
   formerSchool: 'МОУ СШ №4 «Центр образования»',
   formerSchoolUntil: '01.10.2025',
   city: 'г. Тутаев',
-  education: 'Высшее. Ярославский государственный педагогический университет им. К. Д. Ушинского, специальность «Филология»',
+  education: 'В 1999 году окончила Ярославский государственный педагогический университет им. К. Д. Ушинского. Квалификация — учитель русского языка и литературы.',
   category: 'Первая квалификационная категория',
-  experienceTotal: 26,
-  experienceSchool: 21,
-  email: '[адрес почты]',
-  consultations: '[день и время]',
-  credo: '[Педагогическое кредо — одна-две фразы о том, чему и как учит]',
+  experienceTotal: 27,
+  experienceYear: 2026,
+  email: 'sh4efimova@yandex.ru',
+  credo: 'Если учитель соединяет в себе любовь к делу и к ученикам, он — совершенный учитель',
+  credoAuthor: 'Л. Н. Толстой',
   infourok: 'https://infourok.ru/user/efimova-nadezhda-lvovna',
 };
 
@@ -47,7 +47,7 @@ export const stats: Stat[] = [
     shortLabel: 'успеваемость на ГВЭ',
   },
   { value: '18 → 64 %', label: 'рост качества сдачи ГВЭ за 2020–2023', shortLabel: 'рост качества ГВЭ' },
-  { value: '14', label: 'наград и дипломов', shortLabel: 'наград и дипломов' },
+  { value: '2024', label: 'почётная грамота министерства образования Ярославской области', shortLabel: 'почётная грамота области' },
 ];
 
 export interface SectionCard {

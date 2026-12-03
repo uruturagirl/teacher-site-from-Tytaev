@@ -1,5 +1,9 @@
 ---
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { teacher } from '../data/site';
+
+const hasPortrait = existsSync(resolve('public/teacher.jpg'));
 ---
 
 <section class="container hero">
@@ -16,11 +20,14 @@ import { teacher } from '../data/site';
     </div>
   </div>
 
-  <figure class="hero-figure">
-    <!-- Замените плейсхолдер на <img src="/teacher.jpg" alt="..."> после добавления фото в public/ -->
-    <div class="photo" role="img" aria-label="Фото учителя">[Фото учителя]</div>
-    <figcaption>«{teacher.credo}»</figcaption>
-  </figure>
+  {hasPortrait && (
+    <figure class="hero-figure">
+      <div class="photo">
+        <img src="/teacher.jpg" alt={teacher.fullName + ' с букетом в школьном кабинете'} width="1200" height="1600" />
+      </div>
+      <figcaption>«{teacher.credo}». — {teacher.credoAuthor}.</figcaption>
+    </figure>
+  )}
 </section>
 
 <style>
@@ -72,13 +79,18 @@ import { teacher } from '../data/site';
     width: 100%;
     max-width: 380px;
     border-radius: var(--radius-lg);
-    background: var(--placeholder);
-    border: 1px dashed var(--placeholder-border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--muted);
-    font-size: 15px;
+    height: auto;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .photo img {
+    position: absolute;
+    width: 190%;
+    max-width: none;
+    height: auto;
+    left: -40%;
+    top: -50%;
   }
 
   figcaption {

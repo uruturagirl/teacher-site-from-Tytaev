@@ -9,7 +9,7 @@ export interface ExamYear {
   success: number;
 }
 
-export const gveSubject = '[уточнить предмет — русский язык?]';
+export const gveSubject = 'русский язык';
 
 export const gveResults: ExamYear[] = [
   { year: '2019–2020', quality: 18.18, success: 100 },
