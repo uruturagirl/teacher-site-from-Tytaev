@@ -35,7 +35,7 @@ export const studentAchievements: StudentAchievement[] = [
     year: '2023',
     level: 'federal',
     student: 'Алиса М.',
-    grade: '[класс]',
+    grade: '5 класс',
     result: 'призёр',
   },
   {
@@ -43,7 +43,7 @@ export const studentAchievements: StudentAchievement[] = [
     year: '2023',
     level: 'municipal',
     student: 'Иван Я.',
-    grade: '[класс]',
+    grade: '8 класс',
     result: 'победитель',
   },
 ];
@@ -91,7 +91,7 @@ export const projects: Project[] = [
     title: '«Сказка в подарок»',
     years: '2023',
     level: 'school',
-    role: '[уточнить роль]',
+    role: 'Участник',
     result: 'Социально значимый проект, отмечен грамотой школы.',
   },
 ];

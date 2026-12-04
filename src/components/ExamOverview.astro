@@ -1,0 +1,249 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from './PageHeader.astro';
+import { trainerSets } from '../data/trainers';
+import { practice } from '../data/examPractice';
+import { russianExam, literatureExam, ogeRussian, ogeLiterature, fipiUrl } from '../data/exams';
+
+interface Props { exam: 'ege' | 'oge' }
+const { exam } = Astro.props;
+const ege = exam === 'ege';
+const label = ege ? 'ЕГЭ' : 'ОГЭ';
+const title = label + ' по русскому языку и литературе';
+const subjects = ege ? [russianExam, literatureExam] : [ogeRussian, ogeLiterature];
+const cards = [
+  ...(ege ? trainerSets.map(t => ({ ...t, href: '/ege/' + t.id, count: t.items.length })) : []),
+  ...practice.filter(t => t.exam === exam).map(t => ({
+    ...t, href: '/' + exam + '/praktika/' + t.id, count: t.exercises.length,
+    description: t.written ? 'Письменный ответ с образцом для самопроверки.' : 'Краткий ответ с проверкой и объяснением.',
+  })),
+];
+const byId = new Map(cards.map(t => [t.id, t]));
+---
+<BaseLayout title={title} description={'Структура экзамена и задания для подготовки к ' + label + ' в 2026/27 учебном году.'}>
+  <PageHeader eyebrow={'Подготовка к ' + label + ' · 2027'} title={title} lead="Структура экзаменов и авторские упражнения для подготовки в 2026/27 учебном году.">
+    <p class="note">Утверждённые демоверсии, спецификации и кодификаторы на 2027 год опубликованы на{' '}<a href={ege ? fipiUrl : 'https://fipi.ru/oge/demoversii-specifikacii-kodifikatory'}>сайте ФИПИ</a>.</p>
+  </PageHeader>
+  {subjects.map(subject => <section class="container block">
+    <h2>{subject.title}</h2>
+    <dl class="facts">{subject.facts.map(f => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+    <ol class="groups">{subject.groups.map(g => <li class="group">
+      <span class="range">{g.range}</span>
+      <div class="group-body">
+        <h3>{g.title}</h3><p>{g.tasks}</p>
+        {g.trainers.length > 0 && <div class="chips">{g.trainers.map(id => {
+          const t = byId.get(id)!;
+          return <a class="chip" href={t.href}>{t.title} →</a>;
+        })}</div>}
+      </div>
+    </li>)}</ol>
+  </section>)}
+  <section class="container block last">
+    <h2>Тренажёры</h2>
+    <div class="grid">{cards.map(t => <a class="card" href={t.href}>
+      <span class="card-meta">{t.task}</span><span class="card-title">{t.title}</span>
+      <span class="card-text">{t.description}</span><span class="card-count">Заданий в банке: {t.count}</span>
+    </a>)}</div>
+  </section>
+</BaseLayout>
+<style>
+  .note {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 720px;
+  }
+
+  .block {
+    padding-top: 32px;
+    padding-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .last {
+    padding-bottom: 80px;
+  }
+
+  h2 {
+    font-size: 30px;
+  }
+
+  .facts {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+  }
+
+  .facts div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .facts dt {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .facts dd {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+
+  .groups {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .group {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 6px 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .range {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .group-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  h3 {
+    font-size: 19px;
+  }
+
+  .group-body p {
+    font-size: 15px;
+    color: var(--text-2);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .chip:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .lit-note {
+    color: var(--text-2);
+    max-width: 760px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--text);
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+
+  .card:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+    box-shadow: 0 8px 24px rgb(24 32 46 / 0.06);
+  }
+
+  .card-meta {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .card-title {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .card-text {
+    font-size: 15px;
+    color: var(--text-2);
+  }
+
+  .card-count {
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 720px) {
+    .block {
+      padding-top: 20px;
+      padding-bottom: 20px;
+      gap: 14px;
+    }
+
+    .last {
+      padding-bottom: 48px;
+    }
+
+    h2 {
+      font-size: 24px;
+    }
+
+    .facts dd {
+      font-size: 24px;
+    }
+
+    .group {
+      grid-template-columns: 56px 1fr;
+      gap: 4px 12px;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      padding: 18px;
+    }
+  }
+</style>

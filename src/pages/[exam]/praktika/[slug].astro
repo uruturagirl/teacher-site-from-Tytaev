@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import ExamPractice from '../../../components/ExamPractice';
+import { practice, type Practice } from '../../../data/examPractice';
+
+export function getStaticPaths() {
+  return practice.map(set => ({ params: { exam: set.exam, slug: set.id }, props: { set } }));
+}
+interface Props { set: Practice }
+const { set } = Astro.props;
+const exam = set.exam === 'oge' ? 'ОГЭ' : 'ЕГЭ';
+---
+<BaseLayout title={set.title + ' · ' + exam} description={set.exercises[0].prompt}>
+  <PageHeader eyebrow={exam + ' · 2027 · ' + set.task} title={set.title}
+    lead={set.written ? 'Напишите свой ответ, затем сравните его с образцом и проверьте аргументацию.' : 'Введите краткий ответ и проверьте себя по ключу.'} />
+  <section class="container practice">
+    <ExamPractice client:load set={set} />
+    <a href={'/' + set.exam}>← Все задания {exam}</a>
+  </section>
+</BaseLayout>
+<style>
+  .practice { max-width: 800px; padding-block: 32px 64px; }
+  .practice > a { display: inline-block; margin-top: 24px; }
+  .practice :global(textarea) { width: 100%; box-sizing: border-box; padding: 12px; font: inherit; border: 1px solid var(--border-strong); border-radius: 8px; resize: vertical; }
+</style>

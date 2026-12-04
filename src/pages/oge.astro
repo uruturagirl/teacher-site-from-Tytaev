@@ -1,11 +1,4 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionStub from '../components/SectionStub.astro';
-import { sections } from '../data/site';
-
-const section = sections.find((s) => s.href === '/oge')!;
+import ExamOverview from '../components/ExamOverview.astro';
 ---
-
-<BaseLayout title={section.title} description={section.text}>
-  <SectionStub num={section.num} title={section.title} text={section.text} />
-</BaseLayout>
+<ExamOverview exam="oge" />
