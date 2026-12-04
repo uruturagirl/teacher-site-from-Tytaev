@@ -1,11 +1,45 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionStub from '../components/SectionStub.astro';
-import { sections } from '../data/site';
-
-const section = sections.find((s) => s.href === '/literature')!;
+import PageHeader from '../components/PageHeader.astro';
+import { readingPlans } from '../data/readingPlans';
 ---
 
-<BaseLayout title={section.title} description={section.text}>
-  <SectionStub num={section.num} title={section.title} text={section.text} />
+<BaseLayout title="Литература" description="Произведения и темы уроков литературы в 7, 8 и 9 классах по планированию Надежды Львовны Ефимовой.">
+  <PageHeader eyebrow="Литература" title="Что читаем в 7–9 классах"
+    lead="Произведения и темы уроков по планированию Надежды Львовны Ефимовой. Для текстов по выбору указано, сколько произведений предстоит прочитать.">
+    <nav aria-label="Перейти к списку класса">
+      {readingPlans.map(plan => <a class="btn btn-outline" href={'#grade-' + plan.grade}>{plan.grade} класс</a>)}
+    </nav>
+  </PageHeader>
+  <div class="container plans">
+    {readingPlans.map(plan => (
+      <section aria-labelledby={'grade-' + plan.grade}>
+        <header>
+          <h2 id={'grade-' + plan.grade}>{plan.grade} класс</h2>
+          <span>{plan.hours} {plan.hours === 102 ? 'часа' : 'часов'}</span>
+        </header>
+        <p>{plan.summary}</p>
+        {plan.sections.map((section, index) => (
+          <details open={index === 0}>
+            <summary>{section.title}</summary>
+            <ul>{section.items.map(item => <li>{item}</li>)}</ul>
+          </details>
+        ))}
+      </section>
+    ))}
+  </div>
 </BaseLayout>
+
+<style>
+  nav, header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }
+  nav { margin-top: 8px; }
+  .plans { padding-bottom: 64px; }
+  .plans section { max-width: 840px; padding-block: 24px; }
+  h2 { font-size: 30px; scroll-margin-top: 6rem; }
+  header span { color: var(--muted); }
+  section > p { margin: 6px 0 18px; color: var(--text-2); }
+  details { border-bottom: 1px solid var(--border); }
+  summary { padding: 14px 0; font-weight: 600; color: var(--accent); cursor: pointer; }
+  ul { margin: 0; padding: 0 0 16px 1.4em; }
+  li { padding: 4px 0; line-height: 1.6; }
+</style>
