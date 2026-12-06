@@ -19,33 +19,33 @@ export const gveResults: ExamYear[] = [
   // [уточнить] результаты 2023–2024, 2024–2025, 2025–2026
 ];
 
-export interface StudentAchievement {
+interface StudentAchievement {
+  year: number;
   contest: string;
-  year: string;
-  level: Level;
-  student: string;
-  grade: string;
-  result: 'победитель' | 'призёр';
+  level: string;
+  participants?: number;
+  prizePlaces?: number;
+  individual?: string;
 }
 
-// Ученики — имя и первая буква фамилии (персональные данные несовершеннолетних).
+const russian = 'Всероссийская олимпиада школьников по русскому языку';
+const literature = 'Всероссийская олимпиада школьников по литературе';
+
 export const studentAchievements: StudentAchievement[] = [
-  {
-    contest: 'Международный конкурс «Я — юный гений»',
-    year: '2023',
-    level: 'federal',
-    student: 'Алиса М.',
-    grade: '5 класс',
-    result: 'призёр',
-  },
-  {
-    contest: 'Муниципальный конкурс выразительного чтения наизусть «О доблести, о славе», номинация «Патриотика»',
-    year: '2023',
-    level: 'municipal',
-    student: 'Иван Я.',
-    grade: '8 класс',
-    result: 'победитель',
-  },
+  { year: 2026, contest: russian, level: 'Школьный', participants: 29, prizePlaces: 1 },
+  { year: 2026, contest: literature, level: 'Школьный', participants: 25, prizePlaces: 1 },
+  { year: 2025, contest: russian, level: 'Школьный', participants: 14, prizePlaces: 6 },
+  { year: 2025, contest: literature, level: 'Школьный', participants: 16, prizePlaces: 5 },
+  { year: 2024, contest: 'Фестиваль выразительного чтения «Голос творчества»', level: 'Районный', participants: 5, prizePlaces: 3 },
+  { year: 2024, contest: 'Фестиваль-конкурс «Красная гвоздика»', level: 'Международный', participants: 3, prizePlaces: 1 },
+  { year: 2024, contest: 'Конкурс чтецов ко Дню благодарности родителям', level: 'Муниципальный', participants: 6, prizePlaces: 1 },
+  { year: 2023, contest: 'Конкурс чтецов ко Дню космонавтики', level: 'Школьный', participants: 8, prizePlaces: 3 },
+  { year: 2023, contest: 'Конкурс выразительного чтения наизусть «О доблести, о славе»', level: 'Муниципальный', participants: 3, prizePlaces: 1, individual: 'Иван Я., 8 класс — победитель в номинации «Патриотика».' },
+  { year: 2023, contest: russian, level: 'Школьный', participants: 7, prizePlaces: 1 },
+  { year: 2022, contest: 'Всероссийский конкурс сочинений', level: 'Муниципальный', participants: 3, prizePlaces: 1 },
+  { year: 2022, contest: 'Международный конкурс для дошкольников и школьников «Я — юный гений»', level: 'Международный', participants: 6, prizePlaces: 3 },
+  { year: 2022, contest: russian, level: 'Школьный', participants: 10, prizePlaces: 6 },
+  { year: 2022, contest: literature, level: 'Школьный', participants: 9, prizePlaces: 3 },
 ];
 
 export interface Project {
